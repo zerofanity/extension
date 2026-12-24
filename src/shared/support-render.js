@@ -56,21 +56,19 @@ function zerofanityBindExternalLink(anchor, url) {
   });
 }
 
-function zerofanityEscapeHtml(s) {
-  return String(s)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
 function zerofanityFillSupportLinkList(listEl, links) {
   listEl.replaceChildren();
   for (const item of links) {
     const li = document.createElement("li");
     const a = document.createElement("a");
     a.href = item.url;
-    a.innerHTML = `<span class="link-label">${zerofanityEscapeHtml(item.label)}</span><span class="link-hint">${zerofanityEscapeHtml(item.hint)}</span>`;
+    const labelSpan = document.createElement("span");
+    labelSpan.className = "link-label";
+    labelSpan.textContent = item.label;
+    const hintSpan = document.createElement("span");
+    hintSpan.className = "link-hint";
+    hintSpan.textContent = item.hint;
+    a.append(labelSpan, hintSpan);
     a.addEventListener("click", (e) => {
       e.preventDefault();
       zerofanityOpenExternalUrl(item.url);
