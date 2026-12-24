@@ -53,11 +53,18 @@ jobs:
       - name: Sign Firefox XPI (AMO)
         run: |
           npm run stage-firefox
+          mkdir -p releases/signed
           npx web-ext sign \
             --source-dir dist/firefox-stage \
-            --artifacts-dir releases \
+            --artifacts-dir releases/signed \
             --channel unlisted \
-            --filename "zerofanity-${{ steps.version.outputs.value }}-firefox.signed.xpi"
+            --no-input
+          SIGNED="$(find releases/signed -maxdepth 1 -name '*.xpi' -type f | head -1)"
+          if [ -z "$SIGNED" ]; then
+            echo "web-ext sign did not produce an .xpi under releases/signed" >&2
+            exit 1
+          fi
+          mv "$SIGNED" "releases/zerofanity-${{ steps.version.outputs.value }}-firefox.signed.xpi"
         env:
           WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
           WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
