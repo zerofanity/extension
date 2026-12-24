@@ -1,0 +1,10 @@
+node_modules/
+dist/
+releases/
+.blacklist.source.json
+blacklist.source.json
+*.plain.json
+src/icons/icon-*.png
+src/icons/icon-app-light.svg
+src/icons/icon-app-dark.svg
+src/icons/icon-app-dark-*.png

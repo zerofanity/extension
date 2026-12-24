@@ -1,0 +1,24 @@
+{
+  "name": "zerofanity",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remove profanity from web pages",
+  "scripts": {
+    "bundle-content": "node scripts/bundle-content.mjs",
+    "build": "node scripts/bundle-content.mjs && node scripts/package-extension.mjs",
+    "build-icons": "node scripts/build-icons.mjs",
+    "encrypt-blacklist": "node scripts/encrypt-blacklist.mjs",
+    "update-blacklist": "node scripts/update-blacklist.mjs && node scripts/encrypt-blacklist.mjs",
+    "audit-blacklist": "node scripts/audit-blacklist.mjs",
+    "filter-selftest": "node scripts/filter-selftest.mjs",
+    "stage-firefox": "node scripts/stage-firefox.mjs",
+    "bundle-source": "node scripts/bundle-source.mjs",
+    "clean": "rm -rf releases/* dist/* src/icons/icon-*.png src/icons/icon-app-dark-*.png"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "fflate": "^0.8.2",
+    "opentype.js": "^2.0.2",
+    "web-ext": "^8.10.0"
+  }
+}

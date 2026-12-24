@@ -1,0 +1,4 @@
+/* Hide document until ZerøFanity finishes first pass (attribute set from bundle). */
+html:not([data-zerofanity-ready]) {
+  visibility: hidden !important;
+}

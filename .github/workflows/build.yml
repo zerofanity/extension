@@ -1,0 +1,43 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Filter selftest
+        run: npm run filter-selftest
+
+      - name: Build Firefox and Chromium packages
+        run: npm run build
+
+      - name: Bundle source (git archive)
+        run: npm run bundle-source
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: zerofanity-build
+          if-no-files-found: error
+          path: |
+            releases/zerofanity-*-firefox.xpi
+            releases/zerofanity-*-chromium.zip
+            releases/zerofanity-*-source.zip
+            releases/SHA256SUMS-*.txt

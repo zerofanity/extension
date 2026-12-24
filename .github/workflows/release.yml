@@ -1,0 +1,73 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build, sign, and publish release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Resolve version
+        id: version
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"
+          TAG="${TAG#v}"
+          MANIFEST="$(node -p "JSON.parse(require('fs').readFileSync('src/manifest.json','utf8')).version")"
+          if [ "$TAG" != "$MANIFEST" ]; then
+            echo "Tag version ($TAG) must match src/manifest.json ($MANIFEST)." >&2
+            exit 1
+          fi
+          echo "value=$MANIFEST" >> "$GITHUB_OUTPUT"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Filter selftest
+        run: npm run filter-selftest
+
+      - name: Build Firefox and Chromium packages
+        run: npm run build
+
+      - name: Bundle source (git archive)
+        run: npm run bundle-source
+
+      - name: Sign Firefox XPI (AMO)
+        run: |
+          npm run stage-firefox
+          npx web-ext sign \
+            --source-dir dist/firefox-stage \
+            --artifacts-dir releases \
+            --channel unlisted \
+            --filename "zerofanity-${{ steps.version.outputs.value }}-firefox.signed.xpi"
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
+          WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+
+      - name: Update checksums
+        run: node scripts/finalize-release-checksums.mjs
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            releases/zerofanity-*-firefox.xpi
+            releases/zerofanity-*-firefox.signed.xpi
+            releases/zerofanity-*-chromium.zip
+            releases/zerofanity-*-source.zip
+            releases/SHA256SUMS-*.txt
+          generate_release_notes: true

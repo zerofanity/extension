@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "ZerøFanity",
+  "version": "1.0.0",
+  "description": "Simple, lightweight profanity blocker — removes swear words, slurs, and offensive terms from websites.",
+  "homepage_url": "https://zerofanity.github.io/",
+  "icons": {
+    "48": "icons/icon-app-light.svg",
+    "96": "icons/icon-app-light.svg",
+    "128": "icons/icon-app-light.svg"
+  },
+  "action": {
+    "default_title": "ZerøFanity",
+    "default_popup": "options/options.html",
+    "default_icon": {
+      "16": "icons/icon-app-light.svg",
+      "32": "icons/icon-app-light.svg",
+      "48": "icons/icon-app-light.svg",
+      "96": "icons/icon-app-light.svg"
+    }
+  },
+  "background": {
+    "scripts": ["background/background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["content/anti-flash.css"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/flash-guard.js", "content/zerofanity.bundle.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "permissions": ["storage", "scripting", "tabs", "webNavigation"],
+  "host_permissions": ["<all_urls>"],
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": false
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["data/blacklist.enc.json"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "zerofanity@zerofanity.github.io",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  }
+}
