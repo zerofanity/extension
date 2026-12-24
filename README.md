@@ -22,7 +22,7 @@
 
 **Recommended:** install from **[Firefox Add-ons](https://addons.mozilla.org/)**
 
-**Or** download `zerofanity-*-firefox.signed.xpi` from [GitHub Releases](https://github.com/zerofanity/extension/releases) (Mozilla-signed; works on release Firefox).
+**Or** download `zerofanity-*-firefox.xpi` from [GitHub Releases](https://github.com/zerofanity/extension/releases) (Mozilla-signed; works on release Firefox).
 
 ### Chromium
 
