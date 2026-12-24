@@ -11,9 +11,11 @@
 </h4>
 
 <p align="center">
-  <a href="https://addons.mozilla.org/"><img src="https://img.shields.io/badge/Firefox_Add--ons-Coming%20soon-FF7139?style=for-the-badge&logo=firefox&logoColor=white" alt="Firefox Add-ons"></a>
+  <a href="https://addons.mozilla.org/en-US/firefox/addon/zerofanity/"><img src="https://img.shields.io/badge/Get%20it%20on-Firefox-FF7139?logo=firefox-browser&logoColor=white" alt="Get it on Firefox"></a>
   &nbsp;
-  <a href="https://github.com/zerofanity/extension/releases"><img src="https://img.shields.io/badge/Chromium-.zip%20on%20Releases-555?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Chromium ZIP"></a>
+  <a href="https://github.com/zerofanity/extension/releases"><img src="https://img.shields.io/badge/Chromium-.zip%20on%20Releases-4285F4?logo=chromium&logoColor=white" alt="Chromium ZIP"></a>
+</p>
+
 </p>
 
 ## Download
