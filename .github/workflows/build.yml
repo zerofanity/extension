@@ -31,31 +31,6 @@ jobs:
       - name: Bundle source (git archive)
         run: npm run bundle-source
 
-      - name: Sign Firefox XPI (AMO)
-        if: github.event_name != 'pull_request'
-        run: |
-          npm run stage-firefox
-          VERSION="$(node -p "JSON.parse(require('fs').readFileSync('src/manifest.json','utf8')).version")"
-          mkdir -p releases/signed
-          npx web-ext sign \
-            --source-dir dist/firefox-stage \
-            --artifacts-dir releases/signed \
-            --channel unlisted \
-            --no-input
-          SIGNED="$(find releases/signed -maxdepth 1 -name '*.xpi' -type f | head -1)"
-          if [ -z "$SIGNED" ]; then
-            echo "web-ext sign did not produce an .xpi under releases/signed" >&2
-            exit 1
-          fi
-          mv "$SIGNED" "releases/zerofanity-${VERSION}-firefox.signed.xpi"
-        env:
-          WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
-          WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
-
-      - name: Update checksums (signed Firefox)
-        if: github.event_name != 'pull_request'
-        run: node scripts/finalize-release-checksums.mjs
-
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -63,7 +38,6 @@ jobs:
           if-no-files-found: error
           path: |
             releases/zerofanity-*-firefox.xpi
-            releases/zerofanity-*-firefox.signed.xpi
             releases/zerofanity-*-chromium.zip
             releases/zerofanity-*-source.zip
             releases/SHA256SUMS-*.txt
