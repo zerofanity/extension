@@ -45,19 +45,6 @@ npm install
 npm run build
 ```
 
-## Releases
-
-Pushing a tag `v{version}` that matches `version` in `src/manifest.json` runs [`.github/workflows/release.yml`](.github/workflows/release.yml). CI builds Chromium and Firefox packages, signs the Firefox add-on with Mozilla AMO using repository secrets, and publishes a GitHub Release.
-
-Configure these **Actions secrets** (Settings → Secrets and variables → Actions):
-
-| Secret | Value |
-|--------|--------|
-| `AMO_JWT_ISSUER` | AMO API JWT **issuer** ([developer hub](https://addons.mozilla.org/developers/) → Tools → API credentials) |
-| `AMO_JWT_SECRET` | Matching JWT **secret** |
-
-Signing uses AMO’s **unlisted** channel (self-hosted update-style distribution on GitHub, not the public AMO listing). The add-on id in `src/manifest.json` must match the credentials’ add-on on AMO (`zerofanity@zerofanity.github.io`).
-
 ## License
 
 MIT — see [LICENSE](LICENSE). Third-party notices (including the Apache 2.0–licensed Google Material help icon) are in [NOTICE](NOTICE).
